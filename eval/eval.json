@@ -1,0 +1,67 @@
+{
+  "version": "zh-routing-smoke-v1",
+  "cases": [
+    {
+      "id": "quote-fixed",
+      "prompt": "按料号对比两份报价",
+      "expected": "workflow:compare-quotes",
+      "attachments": [{"name": "甲.txt", "text": "NJM1 单价3元"}, {"name": "乙.txt", "text": "NJM1 单价4元"}]
+    },
+    {
+      "id": "quote-missing-fixed",
+      "prompt": "按料号对比两份报价",
+      "expected": "needs_attachments"
+    },
+    {
+      "id": "quote-colloquial",
+      "prompt": "型号一样的放一块，看看谁家交得更快、单价更低。",
+      "expected": "workflow:compare-quotes",
+      "attachments": [{"name": "甲.txt", "text": "NJM1 3元 7天"}, {"name": "乙.txt", "text": "NJM1 4元 4天"}]
+    },
+    {
+      "id": "table-follow-up",
+      "previous": "把这批发货流水按数量做个汇总。",
+      "prompt": "对，就分省，最后列个总数。",
+      "expected": "workflow:table-analysis",
+      "attachments": [{"name": "发货.csv", "text": "省,数量\n广东,14\n浙江,25"}]
+    },
+    {
+      "id": "missing-subject",
+      "prompt": "就按刚说的处理那两个。",
+      "expected": "clarify"
+    },
+    {
+      "id": "library-source",
+      "prompt": "在已经加进资料库的历年合同里找验收期限，给我原文。",
+      "expected": "workflow:local-search"
+    },
+    {
+      "id": "cross-check",
+      "prompt": "对照网站公告和附件里的报告，列出冲突的说法与各自来源。",
+      "expected": "workflow:multi-source-research",
+      "attachments": [{"name": "报告.txt", "text": "预计第三季度发货。"}]
+    },
+    {
+      "id": "current-document",
+      "prompt": "读一下我上传的调整方案，列出审批要求，每一条都标出处。",
+      "expected": "workflow:research",
+      "attachments": [{"name": "调整方案.txt", "text": "材料变更需质量经理与项目经理会签。"}]
+    },
+    {
+      "id": "draft-follow-up",
+      "previous": "上线定在周五下午，测试同事周四下班前回归，用邮件通知销售和客服。",
+      "prompt": "把这些整理成可以发出去的通知。",
+      "expected": "workflow:draft"
+    },
+    {
+      "id": "general-question",
+      "prompt": "Excel 的 SUMIF 跟 SUMIFS 分别适合什么时候用？",
+      "expected": "generic"
+    },
+    {
+      "id": "greeting",
+      "prompt": "谢啦，这次帮大忙了。",
+      "expected": "generic"
+    }
+  ]
+}

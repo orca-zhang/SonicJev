@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.venv*/
+*.gguf
+*.safetensors
+*.dat
+*.tar.gz
+*.log
+work*/
+target/
+offload*/
+.env
+.DS_Store
+Thumbs.db
